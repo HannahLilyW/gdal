@@ -591,7 +591,7 @@ NITFDataset *NITFDataset::OpenInternal(GDALOpenInfo *poOpenInfo,
             // We explicitly list the allowed drivers to avoid hostile content
             // to be opened by a random driver.
             static const char *const apszDrivers[] = {
-                "JP2KAK", "JP2ECW", "JP2MRSID", "JP2OPENJPEG", nullptr};
+                "JP2KAK", "JP2ECW", "JP2MRSID", "JP2OPENJPEG", "JP2GROK", nullptr};
             poDS->poJ2KDataset.reset(GDALDataset::Open(
                 osDSName, GDAL_OF_RASTER | GDAL_OF_VERBOSE_ERROR, apszDrivers,
                 nullptr, nullptr));

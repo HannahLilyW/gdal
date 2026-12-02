@@ -756,7 +756,7 @@ def test_nitf_28_jp2ecw(tmp_path):
 
 
 ###############################################################################
-# Test reading the previously create file with the JP2MrSID driver
+# Test reading the previously created file with the JP2MrSID driver
 
 
 @pytest.mark.require_driver("JP2MrSID")
@@ -777,7 +777,7 @@ def test_nitf_28_jp2mrsid():
 
 
 ###############################################################################
-# Test reading the previously create file with the JP2KAK driver
+# Test reading the previously created file with the JP2KAK driver
 
 
 @pytest.mark.require_driver("JP2KAK")
@@ -798,7 +798,7 @@ def test_nitf_28_jp2kak():
 
 
 ###############################################################################
-# Test reading the previously create file with the JP2KAK driver
+# Test reading the previously created file with the JP2OpenJPEG driver
 
 
 @pytest.mark.require_driver("JP2OpenJPEG")
@@ -806,6 +806,27 @@ def test_nitf_28_jp2openjpeg():
 
     # Deregister other potential conflicting JPEG2000 drivers
     gdaltest.deregister_all_jpeg2000_drivers_but("JP2OpenJPEG")
+    try:
+        nitf_check_created_file(
+            "data/nitf/test_jp2_ecw33.ntf",
+            32398,
+            42502,
+            38882,
+            set_inverted_color_interp=False,
+        )
+    finally:
+        gdaltest.reregister_all_jpeg2000_drivers()
+
+
+###############################################################################
+# Test reading the previously created file with the JP2GROK driver
+
+
+@pytest.mark.require_driver("JP2GROK")
+def test_nitf_28_jp2grok():
+
+    # Deregister other potential conflicting JPEG2000 drivers
+    gdaltest.deregister_all_jpeg2000_drivers_but("JP2GROK")
     try:
         nitf_check_created_file(
             "data/nitf/test_jp2_ecw33.ntf",
